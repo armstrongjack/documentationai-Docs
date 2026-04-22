@@ -1,0 +1,124 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Air Pixels to stay informed about platform enhancements.
+---
+
+## Changelog Overview
+
+Air Pixels releases updates regularly to enhance AI flight planning, community features, and overall performance. Review the latest changes below to understand new capabilities for drone operations on film sets and rooftops.
+
+<Callout kind="info">
+  Subscribe to the Air Pixels community newsletter at [community.airpixels.com](https://community.airpixels.com) for release announcements and early access to betas.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added advanced AI flight path optimization for rooftop inspections, reducing manual adjustments by 40%.
+- Introduced community network sharing for pre-planned drone routes.
+
+## Improvements
+
+- Enhanced real-time collision avoidance with improved sensor data integration.
+
+## Bug Fixes
+
+- Fixed intermittent API timeouts during high-wind simulations.
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- New AI precision landing module for film set operations, supporting dynamic obstacle mapping.
+- Community dashboard now includes collaborative route editing tools.
+
+## Bug Fixes
+
+- Resolved synchronization issues in multi-drone fleet management.
+- Patched elevation data inaccuracies in urban environments.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// New AI planning API example
+import { AirPixelsClient } from '@airpixels/sdk';
+
+const client = new AirPixelsClient({ apiKey: 'YOUR_API_KEY' });
+const plan = await client.flightPlans.create({
+  missionType: 'rooftop',
+  aiOptimizations: true,
+  waypoints: [{ lat: 34.0522, lng: -118.2437, alt: 100 }]
+});
+console.log('Optimized plan:', plan);
+```
+
+```python
+# New AI planning API example
+from airpixels import AirPixelsClient
+
+client = AirPixelsClient(api_key='YOUR_API_KEY')
+plan = client.flight_plans.create(
+    mission_type='rooftop',
+    ai_optimizations=True,
+    waypoints=[{'lat': 34.0522, 'lng': -118.2437, 'alt': 100}]
+)
+print('Optimized plan:', plan)
+```
+</CodeGroup>
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Beta release of solid-state battery integration for extended flight times.
+- Expanded community events API for virtual mixers and job boards.
+
+## Breaking Changes
+
+- Updated route validation schema; migrate existing plans to new format.
+
+## Improvements
+
+- Performance boost in AI simulation rendering by 25%.
+</Update>
+
+## How to Upgrade
+
+Follow these steps to update your Air Pixels integration.
+
+<Steps>
+<Step title="Check Compatibility" icon="check-circle">
+Review your current version against release notes above.
+</Step>
+
+<Step title="Update SDK" icon="download">
+```bash
+npm update @airpixels/sdk
+```
+Or
+```bash
+pip install --upgrade airpixels
+```
+</Step>
+
+<Step title="Test Flight Plans" icon="zap">
+Run simulations with new AI optimizations enabled.
+</Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+<Card title="AI Flight Planning" icon="zap" href="/introduction">
+Explore enhanced path optimization for drone missions.
+</Card>
+
+<Card title="Community Features" icon="users" href="/quickstart" horizontal>
+Join the network for shared routes and events.
+</Card>
+</Columns>
+
+<Callout kind="tip">
+Found an issue? Report it via [support@airpixels.com](mailto:support@airpixels.com).
+</Callout>

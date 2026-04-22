@@ -1,0 +1,147 @@
+---
+title: Core Features of Air Pixels
+description: Learn about the essential tools in Air Pixels, including AI flight planning for film sets and rooftops, and community collaboration features.
+---
+
+## Overview
+
+Air Pixels provides cutting-edge tools for drone operators, focusing on AI-driven flight planning and collaboration. You can plan complex flights autonomously, connect with certified pilots, post jobs securely, and explore use cases like film production and inspections. These features streamline your workflow from planning to execution.
+
+<Columns cols={2}>
+  <Card title="AI Flight Planning" icon="zap" href="/features/ai-planning">
+    Generate optimal drone paths for rooftops and film sets using AI precision.
+  </Card>
+  <Card title="Pilot Network" icon="users" href="/features/pilot-network">
+    Message and collaborate with verified pilots in real time.
+  </Card>
+  <Card title="Job Posting" icon="briefcase" href="/features/job-posting">
+    Post drone jobs with upgrades for priority matching.
+  </Card>
+  <Card title="Use Cases" icon="video" href="/features/use-cases">
+    Tailored tools for film shoots and structural inspections.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with a free account at [app.airpixels.com](https://app.airpixels.com) to test these features.
+</Callout>
+
+## AI-Powered Flight Planning
+
+The core of Air Pixels is its AI flight planning software. You input parameters like location, obstacles, and mission type, and the system generates safe, efficient paths. Ideal for dynamic environments like film sets or urban rooftops.
+
+```mermaid
+graph TD
+    A[Define Mission] --> B[Scan Environment]
+    B --> C[AI Path Optimization]
+    C --> D[Export Flight Plan]
+    D --> E[Execute with Drone]
+```
+
+<Steps>
+  <Step title="Create Plan" icon="map">
+    Enter coordinates and select `film` or `inspection` mode.
+  </Step>
+  <Step title="Review Path" icon="eye">
+    Visualize the 3D trajectory and adjust waypoints.
+  </Step>
+  <Step title="Export" icon="download">
+    Download GPX or integrate via API.
+  </Step>
+</Steps>
+
+## Connecting with Pilots
+
+Build your team by messaging pilots directly in the platform. Search by certification, location, and expertise.
+
+<Tabs>
+  <Tab title="Direct Messaging" icon="message-circle">
+    Send job invites with flight plan attachments.
+
+    <CodeGroup tabs="JavaScript,cURL">
+    ````javascript
+    const response = await fetch('https://api.example.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+      body: JSON.stringify({
+        pilotId: 'pilot-123',
+        message: 'Interested in rooftop shoot?',
+        flightPlanId: 'plan-456'
+      })
+    });
+    ````
+    ````bash
+    curl -X POST https://api.example.com/v1/messages \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"pilotId": "pilot-123", "message": "Interested?"}'
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Community Search" icon="search">
+    Filter pilots by skills like `cinematography` or `thermal imaging`.
+  </Tab>
+</Tabs>
+
+## Advanced Features
+
+Unlock premium tools for job posting and upgrades. Post detailed gigs with budgets and requirements.
+
+<ParamField path="pilotId" param-type="string" required="true">
+  Target specific pilot by ID.
+</ParamField>
+
+<ParamField query="upgrade" param-type="boolean" required="false">
+  Enable priority matching for faster responses.
+</ParamField>
+
+<Expandable title="API Integration for Jobs" default-open="false">
+  Automate job postings with our REST API.
+
+  <CodeGroup tabs="Python,JavaScript">
+  ````python
+  import requests
+  response = requests.post(
+      'https://api.example.com/v1/jobs',
+      headers={'Authorization': 'Bearer YOUR_TOKEN'},
+      json={
+          'title': 'Rooftop Inspection',
+          'budget': 500,
+          'upgrade': True
+      }
+  )
+  ````
+  ````javascript
+  await fetch('https://api.example.com/v1/jobs', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+    body: JSON.stringify({
+      title: 'Film Set Flight',
+      budget: 750,
+      upgrade: true
+    })
+  });
+  ````
+  </CodeGroup>
+</Expandable>
+
+## Use Cases
+
+<ExpandableGroup>
+  <Expandable title="Film Production" default-open="true">
+    Plan dynamic shots around actors and sets. AI avoids no-fly zones and optimizes battery life.
+
+    <Image
+      src="https://static.wixstatic.com/media/8806ea_40beb70ae2164d23b7de8f09f8a6c6b9~mv2.jpg"
+      alt="Drone capturing film set"
+      width="800"
+      height="400"
+    />
+  </Expandable>
+  <Expandable title="Rooftop Inspections">
+    Automate solar panel or HVAC checks with precise paths and thermal imaging integration.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  These features scale from solo pilots to production teams. Explore the [community](https://www.airpixels.com/community) for real-world examples.
+</Callout>

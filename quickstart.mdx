@@ -1,0 +1,149 @@
+---
+title: Getting Started with Air Pixels
+description: Set up your account, create a profile, and join the drone network in just a few minutes to start exploring the platform.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following ready:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- A valid email address for account verification
+- Basic information about your drone piloting experience and certifications
+
+</Callout>
+
+Air Pixels requires these to ensure smooth onboarding and compliance with drone operation standards.
+
+## Sign Up for a Free Account
+
+Getting started is simple. Follow these steps to create your account.
+
+<Steps>
+  <Step title="Navigate to Signup" icon="user-plus">
+    Visit the [Air Pixels signup page](https://app.airpixels.com/signup).
+  </Step>
+  <Step title="Enter Your Details" icon="edit-3">
+    Provide your email, create a strong password, and accept the terms of service.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email from Air Pixels and click the confirmation link.
+  </Step>
+</Steps>
+
+Once verified, you'll be redirected to the login page.
+
+## Create Your Pilot Profile
+
+After logging in, build your profile to showcase your skills and join missions.
+
+<Steps>
+  <Step title="Access Profile Settings" icon="settings">
+    Click your profile icon in the top-right corner and select `Profile`.
+  </Step>
+  <Step title="Add Pilot Information" icon="user">
+    Enter your FAA certification number, years of experience, and preferred drone types (e.g., DJI Mavic series).
+  </Step>
+  <Step title="Upload Certifications" icon="upload">
+    Drag and drop your pilot license and insurance documents. Supported formats: PDF, JPG, PNG.
+  </Step>
+  <Step title="Save and Publish" icon="check-circle">
+    Review details and click `Publish Profile` to make it visible to the network.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  A complete profile increases your visibility in the drone network by `>50%`.
+</Callout>
+
+## Join the Community Network
+
+Connect with other pilots and operators to access jobs and collaborations.
+
+<Steps>
+  <Step title="Visit Community" icon="users">
+    From the dashboard, navigate to `Community` > `Join Network`.
+  </Step>
+  <Step title="Submit Invitation Code" icon="key">
+    Enter your invitation code (e.g., `C6D30F`) or request one via email.
+  </Step>
+  <Step title="Complete Onboarding Quiz" icon="help-circle">
+    Answer questions about your equipment and availability.
+  </Step>
+</Steps>
+
+## First Steps After Login
+
+Explore the dashboard and set up integrations.
+
+<Tabs>
+  <Tab title="Web Dashboard" icon="globe">
+    Review your missions queue and AI flight plans. Use the search bar to find jobs by location.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Download from App Store or Google Play. Enable push notifications for real-time job alerts.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Generate an API key for programmatic access.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ````javascript
+      const response = await fetch('https://api.airpixels.com/v1/missions', {
+        headers: {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        }
+      });
+      const missions = await response.json();
+      console.log(missions);
+      ````
+
+      ````python
+      import requests
+
+      headers = {
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+      }
+      response = requests.get('https://api.airpixels.com/v1/missions', headers=headers)
+      missions = response.json()
+      print(missions)
+      ````
+    </CodeGroup>
+
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer token obtained from dashboard settings.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Dive deeper into Air Pixels features.
+
+<Columns cols={2}>
+  <Card title="Flight Planning" icon="navigation" href="/flight-planning">
+    Learn AI-powered route optimization for film sets and inspections.
+  </Card>
+  <Card title="Job Marketplace" icon="briefcase" href="/jobs">
+    Browse and apply for drone operator opportunities.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations">
+    Connect with DJI drones and external tools.
+  </Card>
+  <Card title="Best Practices" icon="book-open" href="/guides">
+    Tips for safe and efficient operations.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Email not received?** Check spam folder or resend verification.
+- **Profile not visible?** Ensure all required fields are completed.
+- **API errors?** Verify your `{API_KEY}` is active and not expired.
+
+</Expandable>
+
+You're now ready to redefine horizons with Air Pixels!
